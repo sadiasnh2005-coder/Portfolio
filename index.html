@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sneha — BBA Student Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12213D;
+    --navy-light:#1C3357;
+    --emerald:#0E5C43;
+    --emerald-light:#12744F;
+    --gold:#C9A24B;
+    --cream:#F7F4EC;
+    --white:#FFFFFF;
+    --slate:#5B6472;
+    --ink:#1C1F26;
+    --line:#E4DFD1;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+  }
+
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    color:var(--navy);
+  }
+
+  a{text-decoration:none;color:inherit;}
+
+  ::selection{background:var(--gold);color:var(--navy);}
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--emerald);
+    outline-offset:3px;
+  }
+
+  .layout{
+    display:flex;
+    min-height:100vh;
+  }
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{
+    width:300px;
+    flex-shrink:0;
+    background:var(--navy);
+    color:var(--cream);
+    padding:52px 34px;
+    position:fixed;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+
+  .profile-block{display:flex; flex-direction:column; gap:22px;}
+
+  .avatar{
+    width:104px;
+    height:104px;
+    border-radius:50%;
+    background:linear-gradient(145deg, var(--emerald-light), var(--emerald));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces', serif;
+    font-size:2.4rem;
+    font-weight:600;
+    color:var(--cream);
+    border:3px solid var(--gold);
+  }
+
+  .profile-block h1{
+    color:var(--white);
+    font-size:1.9rem;
+    line-height:1.15;
+    margin-bottom:6px;
+  }
+
+  .role-tag{
+    color:var(--gold);
+    font-size:0.82rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+
+  .sidebar-bio{
+    font-size:0.9rem;
+    color:#C6CEDD;
+    max-width:230px;
+  }
+
+  nav.side-nav{display:flex; flex-direction:column; gap:2px; margin-top:8px;}
+
+  nav.side-nav a{
+    font-size:0.92rem;
+    padding:9px 0;
+    color:#B9C2D4;
+    border-left:2px solid transparent;
+    padding-left:14px;
+    transition:all .2s ease;
+  }
+  nav.side-nav a:hover, nav.side-nav a:focus-visible{
+    color:var(--gold);
+    border-left:2px solid var(--gold);
+  }
+
+  .sidebar-footer{
+    font-size:0.78rem;
+    color:#8996AC;
+    border-top:1px solid #26385C;
+    padding-top:18px;
+  }
+  .sidebar-footer span{display:block; margin-bottom:4px;}
+  .sidebar-footer strong{color:#D8DEE9;}
+
+  /* ---------- MAIN CONTENT ---------- */
+  .main{
+    margin-left:300px;
+    width:calc(100% - 300px);
+    padding:0 0 40px 0;
+  }
+
+  section{
+    padding:86px 68px;
+    border-bottom:1px solid var(--line);
+  }
+  section:last-of-type{border-bottom:none;}
+
+  .eyebrow{
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--emerald);
+    font-weight:600;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::after{
+    content:"";
+    height:1px;
+    flex:1;
+    background:var(--line);
+  }
+
+  /* HERO */
+  .hero{
+    padding-top:96px;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+  }
+  .hero h2{
+    font-size:2.6rem;
+    max-width:640px;
+    line-height:1.2;
+  }
+  .hero h2 em{
+    font-style:normal;
+    color:var(--emerald);
+    border-bottom:3px solid var(--gold);
+  }
+  .hero p{
+    max-width:560px;
+    color:var(--slate);
+    font-size:1.05rem;
+  }
+  .hero-facts{
+    display:flex;
+    gap:36px;
+    margin-top:18px;
+    flex-wrap:wrap;
+  }
+  .hero-fact .num{
+    font-family:'Fraunces', serif;
+    font-size:1.8rem;
+    color:var(--navy);
+    font-weight:600;
+  }
+  .hero-fact .label{
+    font-size:0.8rem;
+    color:var(--slate);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+
+  /* EDUCATION - ledger timeline */
+  .timeline{
+    position:relative;
+    margin-top:36px;
+    padding-left:36px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:6px;
+    top:6px;
+    bottom:6px;
+    width:2px;
+    background:var(--line);
+  }
+  .t-item{
+    position:relative;
+    padding-bottom:44px;
+  }
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{
+    content:"";
+    position:absolute;
+    left:-36px;
+    top:4px;
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background:var(--cream);
+    border:3px solid var(--emerald);
+  }
+  .t-item.current::before{
+    background:var(--gold);
+    border-color:var(--gold);
+    box-shadow:0 0 0 4px rgba(201,162,75,0.22);
+  }
+  .t-year{
+    font-family:'Fraunces', serif;
+    font-size:0.85rem;
+    color:var(--gold);
+    font-weight:600;
+    letter-spacing:0.04em;
+    margin-bottom:4px;
+  }
+  .t-item h3{font-size:1.25rem; margin-bottom:4px;}
+  .t-item .t-org{color:var(--emerald-light); font-weight:600; font-size:0.92rem; margin-bottom:6px;}
+  .t-item p{color:var(--slate); font-size:0.92rem; max-width:520px;}
+  .status-pill{
+    display:inline-block;
+    margin-left:10px;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    background:rgba(14,92,67,0.1);
+    color:var(--emerald);
+    padding:3px 9px;
+    border-radius:20px;
+    font-weight:600;
+    vertical-align:middle;
+  }
+  .t-item.current .status-pill{
+    background:rgba(201,162,75,0.18);
+    color:#8A6C21;
+  }
+
+  /* SKILLS */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:36px 48px;
+    margin-top:36px;
+  }
+  .skill-cat h4{
+    font-size:0.95rem;
+    color:var(--navy);
+    margin-bottom:16px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+  .skill-row{margin-bottom:14px;}
+  .skill-row:last-child{margin-bottom:0;}
+  .skill-row .s-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:0.86rem;
+    margin-bottom:6px;
+    color:var(--ink);
+  }
+  .s-label span:last-child{color:var(--slate); font-size:0.78rem;}
+  .bar{
+    height:6px;
+    background:#E9E5D8;
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--emerald), var(--emerald-light));
+    border-radius:4px;
+  }
+
+  .tool-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:6px;
+  }
+  .tool-tags span{
+    font-size:0.82rem;
+    padding:7px 14px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:6px;
+    color:var(--navy);
+    font-weight:500;
+  }
+
+  /* EXTRACURRICULAR */
+  .activity-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:22px;
+    margin-top:36px;
+  }
+  .activity-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-left:4px solid var(--emerald);
+    padding:24px 26px;
+    border-radius:6px;
+  }
+  .activity-card h4{font-size:1.05rem; margin-bottom:8px;}
+  .activity-card p{color:var(--slate); font-size:0.9rem;}
+  .activity-card .a-tag{
+    display:inline-block;
+    margin-bottom:10px;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--gold);
+    font-weight:700;
+  }
+
+  /* FOOTER / CONTACT */
+  .contact-section{
+    background:var(--navy);
+    color:var(--cream);
+  }
+  .contact-section .eyebrow{color:var(--gold);}
+  .contact-section .eyebrow::after{background:#2A3E63;}
+  .contact-section h2{color:var(--white);}
+  .contact-grid{
+    display:flex;
+    gap:50px;
+    margin-top:28px;
+    flex-wrap:wrap;
+  }
+  .contact-item .label{
+    font-size:0.75rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--gold);
+    margin-bottom:6px;
+  }
+  .contact-item .value{
+    font-size:1rem;
+    color:#E5E9F0;
+  }
+
+  @media (max-width:900px){
+    .sidebar{
+      position:relative;
+      width:100%;
+      height:auto;
+      flex-direction:row;
+      align-items:center;
+      padding:26px 24px;
+    }
+    .layout{flex-direction:column;}
+    .main{margin-left:0; width:100%;}
+    nav.side-nav, .sidebar-footer{display:none;}
+    section{padding:52px 26px;}
+    .hero h2{font-size:1.9rem;}
+    .skills-grid, .activity-grid{grid-template-columns:1fr;}
+    .contact-grid{gap:26px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="profile-block">
+      <div class="avatar">S</div>
+      <div>
+        <h1>Sneha</h1>
+        <div class="role-tag">BBA Student</div>
+      </div>
+      <p class="sidebar-bio">Business administration student at Green University, focused on marketing, finance and organizational leadership.</p>
+
+      <nav class="side-nav">
+        <a href="#introduction">Introduction</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#activities">Extracurricular</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <span><strong>Green University</strong> of Bangladesh</span>
+      <span>BBA, 3rd Year — In Progress</span>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- INTRODUCTION -->
+    <section id="introduction" class="hero">
+      <div class="eyebrow">Introduction</div>
+      <h2>Building a foundation in <em>business</em>, one semester at a time.</h2>
+      <p>I'm Sneha, a Bachelor of Business Administration (BBA) student currently studying at Green University. I'm developing a strong grounding in management, marketing and finance, and I enjoy taking on group projects, presentations and campus activities that let me apply what I learn in the classroom to real situations.</p>
+
+      <div class="hero-facts">
+        <div class="hero-fact">
+          <div class="num">BBA</div>
+          <div class="label">Current Degree</div>
+        </div>
+        <div class="hero-fact">
+          <div class="num">Green University</div>
+          <div class="label">Currently Studying At</div>
+        </div>
+        <div class="hero-fact">
+          <div class="num">3rd Year</div>
+          <div class="label">Academic Standing</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="eyebrow">Education</div>
+      <h2>Academic Background</h2>
+
+      <div class="timeline">
+
+        <div class="t-item current">
+          <div class="t-year">2023 — Present</div>
+          <h3>Bachelor of Business Administration (BBA) <span class="status-pill">Ongoing</span></h3>
+          <div class="t-org">Green University of Bangladesh</div>
+          <p>Majoring in Business Administration with coursework spanning marketing, finance, human resource management and organizational behavior.</p>
+        </div>
+
+        <div class="t-item">
+          <div class="t-year">2021 — 2023</div>
+          <h3>Higher Secondary Certificate (HSC)</h3>
+          <div class="t-org">Business Studies</div>
+          <p>Completed higher secondary education with a focus on business-related subjects, building early interest in commerce and management.</p>
+        </div>
+
+        <div class="t-item">
+          <div class="t-year">2019 — 2021</div>
+          <h3>Secondary School Certificate (SSC)</h3>
+          <div class="t-org">Secondary Education</div>
+          <p>Completed secondary schooling with a well-rounded academic record across core subjects.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="eyebrow">Skills</div>
+      <h2>Core Strengths</h2>
+
+      <div class="skills-grid">
+        <div class="skill-cat">
+          <h4>Business &amp; Analytical</h4>
+
+          <div class="skill-row">
+            <div class="s-label"><span>Business Communication</span><span>Advanced</span></div>
+            <div class="bar"><div class="bar-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="s-label"><span>Marketing Fundamentals</span><span>Advanced</span></div>
+            <div class="bar"><div class="bar-fill" style="width:82%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="s-label"><span>Financial Analysis</span><span>Intermediate</span></div>
+            <div class="bar"><div class="bar-fill" style="width:70%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="s-label"><span>Market Research</span><span>Intermediate</span></div>
+            <div class="bar"><div class="bar-fill" style="width:72%"></div></div>
+          </div>
+        </div>
+
+        <div class="skill-cat">
+          <h4>Leadership &amp; Tools</h4>
+
+          <div class="skill-row">
+            <div class="s-label"><span>Team Leadership</span><span>Advanced</span></div>
+            <div class="bar"><div class="bar-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-row">
+            <div class="s-label"><span>Project Coordination</span><span>Intermediate</span></div>
+            <div class="bar"><div class="bar-fill" style="width:75%"></div></div>
+          </div>
+
+          <div class="tool-tags">
+            <span>MS Excel</span>
+            <span>MS PowerPoint</span>
+            <span>MS Word</span>
+            <span>Public Speaking</span>
+            <span>Time Management</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTRACURRICULAR -->
+    <section id="activities">
+      <div class="eyebrow">Extracurricular Activities</div>
+      <h2>Beyond the Classroom</h2>
+
+      <div class="activity-grid">
+        <div class="activity-card">
+          <div class="a-tag">Campus Club</div>
+          <h4>Business Club Member</h4>
+          <p>Active member of the university business club, participating in workshops, case competitions and networking events.</p>
+        </div>
+
+        <div class="activity-card">
+          <div class="a-tag">Volunteering</div>
+          <h4>Community Volunteer</h4>
+          <p>Took part in university and community volunteer drives, supporting event organization and outreach initiatives.</p>
+        </div>
+
+        <div class="activity-card">
+          <div class="a-tag">Communication</div>
+          <h4>Debate &amp; Public Speaking</h4>
+          <p>Participated in debate sessions and presentation events to strengthen public speaking and critical thinking skills.</p>
+        </div>
+
+        <div class="activity-card">
+          <div class="a-tag">Events</div>
+          <h4>Event Organizing Committee</h4>
+          <p>Helped plan and coordinate university events, gaining hands-on experience in logistics and teamwork.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact-section">
+      <div class="eyebrow">Contact</div>
+      <h2>Let's Connect</h2>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <div class="label">Email</div>
+          <div class="value">sneha.example@email.com</div>
+        </div>
+        <div class="contact-item">
+          <div class="label">Phone</div>
+          <div class="value">+880 1XXX XXXXXX</div>
+        </div>
+        <div class="contact-item">
+          <div class="label">Location</div>
+          <div class="value">Dhaka, Bangladesh</div>
+        </div>
+        <div class="contact-item">
+          <div class="label">University</div>
+          <div class="value">Green University of Bangladesh</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+</body>
+</html>
